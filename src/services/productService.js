@@ -1,7 +1,7 @@
 const { ValidationError, NotFoundError } = require("../errors");
 
 function isLow(product) {
-  return product.quantity <= product.minQuantity;
+  return product.quantity < product.minQuantity;
 }
 
 function requireWholeNumber(field, value) {

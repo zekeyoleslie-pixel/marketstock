@@ -28,7 +28,7 @@ function customerRepository(db) {
   }
 
   function addToBalance(id, amount) {
-    db.prepare("UPDATE customers SET balance = balance + ? WHERE id = ?").run(amount, id);
+    db.prepare("UPDATE customers SET balance = balance + ? WHERE id = ?").run(id, amount);
   }
 
   function subtractFromBalance(id, amount) {
