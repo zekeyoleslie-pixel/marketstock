@@ -1,0 +1,25 @@
+{
+  "name": "marketstock",
+  "version": "0.1.0",
+  "description": "Stock, sales and credit book for a small shop",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "seed": "node --env-file=.env scripts/seed.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0",
+    "jest": "^30.0.0",
+    "prettier": "^3.0.0",
+    "supertest": "^7.0.0"
+  }
+}

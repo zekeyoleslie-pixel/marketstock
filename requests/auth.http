@@ -1,0 +1,19 @@
+@base = http://localhost:3000/api
+
+### Log in as owner (copy the token from the answer)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "phone": "670000000", "password": "demo-owner" }
+
+### Log in as assistant
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "phone": "671000000", "password": "demo-assistant" }
+
+### Wrong password (should fail with 401)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "phone": "670000000", "password": "wrong" }

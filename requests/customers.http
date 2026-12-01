@@ -1,0 +1,20 @@
+@base = http://localhost:3000/api
+@token = paste-token-from-login-here
+
+### Customers who owe money, largest first
+GET {{base}}/customers?owing=true
+Authorization: Bearer {{token}}
+
+### Repayment (should be 201)
+POST {{base}}/customers/1/repayments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "amount": 1000 }
+
+### More than owed (should be 409)
+POST {{base}}/customers/1/repayments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "amount": 1000000 }

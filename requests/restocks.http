@@ -1,0 +1,16 @@
+@base = http://localhost:3000/api
+@token = paste-token-from-login-here
+
+### Record a delivery (should be 201, stock goes up)
+POST {{base}}/restocks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "productId": 2, "quantity": 20, "unitCost": 750, "supplier": "Douala wholesaler" }
+
+### Unknown product (should be 404)
+POST {{base}}/restocks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "productId": 9999, "quantity": 5, "unitCost": 750 }

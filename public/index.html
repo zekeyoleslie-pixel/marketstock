@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MarketStock</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      input,
+      button {
+        font-size: 1rem;
+        padding: 0.5rem;
+        margin: 0.25rem 0;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .error {
+        color: #b00020;
+      }
+      .low {
+        color: #b00020;
+        font-weight: bold;
+      }
+      li {
+        padding: 0.25rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>MarketStock</h1>
+
+    <section id="login">
+      <input id="phone" placeholder="Phone number" inputmode="numeric" />
+      <input id="password" type="password" placeholder="Password" />
+      <button id="login-button">Log in</button>
+    </section>
+
+    <section id="products" hidden>
+      <h2>Products</h2>
+      <ul id="product-list"></ul>
+    </section>
+
+    <p id="message" class="error"></p>
+    <script src="app.js"></script>
+  </body>
+</html>

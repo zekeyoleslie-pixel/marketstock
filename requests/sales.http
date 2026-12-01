@@ -1,0 +1,23 @@
+@base = http://localhost:3000/api
+@token = paste-token-from-login-here
+
+### Cash sale (should be 201)
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "items": [{ "productId": 1, "quantity": 2 }], "paymentMethod": "cash" }
+
+### Credit sale (should be 201, and the customer's balance goes up)
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "items": [{ "productId": 3, "quantity": 1 }], "paymentMethod": "credit", "customer": { "name": "Pa Ebai", "phone": "677000000" } }
+
+### Not enough stock (should be 409)
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "items": [{ "productId": 2, "quantity": 50 }], "paymentMethod": "cash" }
