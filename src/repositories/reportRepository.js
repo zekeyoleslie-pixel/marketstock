@@ -17,7 +17,7 @@ function reportRepository(db) {
   function profitForDate(date) {
     const row = db
       .prepare(
-        `SELECT IFNULL(SUM(sale_items.unit_price * sale_items.quantity), 0) AS profit
+        `SELECT IFNULL(SUM((sale_items.unit_price - sale_items.unit_cost) * sale_items.quantity), 0) AS profit
          FROM sale_items JOIN sales ON sales.id = sale_items.sale_id
          WHERE ${SHOP_DATE} = ?`,
       )
